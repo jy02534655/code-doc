@@ -1,0 +1,4 @@
+*.pdf
+/demo/
+/_book/
+/node_modules/

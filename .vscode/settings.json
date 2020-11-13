@@ -1,0 +1,10 @@
+{
+    // 全局搜索过滤，以下文件不会被搜索
+    "search.exclude": {
+        "**/_book": true
+    },
+    // 全局过滤文件，以下文件不会在资源管理器中显示
+    "files.exclude": {
+        "**/_book": true
+    }
+}

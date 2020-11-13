@@ -1,0 +1,27 @@
+{
+    "title": "vue 实战教程",
+    "author": "赵修瞾",
+    "description": "本书属于实战演练教程，希望能帮助大家提高工作效率。",
+    "language": "zh-hans",
+    "gitbook": "3.2.3",
+    "plugins": [
+        "atoc",
+        "theme-comscore",
+        "-lunr",
+        "-search",
+        "search-plus",
+        "-highlight",
+        "prism",
+        "prism-themes",
+        "pageview-count"
+    ],
+    "pluginsConfig": {
+        "theme-default": {
+            "showLevel": true
+        },
+        "atoc": {
+            "addClass": true,
+            "className": "atoc"
+        }
+    }
+}
