@@ -11,7 +11,7 @@ export function list(params: any) {
     // 因为使用了数据代理，所有列表请求必须使用ajaxBack
     return ajaxBack({
         // 接口地址
-        url: `base-data/sysOperLog/selectPage`,
+        url: "base-data/sysOperLog/selectPage",
         // 提交模式
         method: "post",
         // 参数
@@ -51,14 +51,15 @@ Grid.vue
 <template>
     <!-- 直接复制html代码即可 -->
     <div class="container-grid bv">
-        <!-- 列表查询头
+        <!-- 自定义列表查询头
+            源码位于components/header/search
             ref="searchHeader" 必须（请勿修改）
             :valueTransform="enquiryData.valueTransform" 如果存在cascader和DatePicker需要配置
             :rule="enquiryData.inputs" 表单配置-必须（请勿修改）
             :btnsData="permissionsData" 权限数据配置-必须（请勿修改）
             :searchBtn="enquiryData.searchBtn" 查询按钮配置-必须（请勿修改）
             @search='onQueryClick' 查询事件监听-必须（请勿修改）
-          -->
+        -->
         <zb-header-search
             ref="searchHeader"
             :valueTransform="enquiryData.valueTransform"
@@ -75,7 +76,7 @@ Grid.vue
                 :data="tableList.data" 列表数据源-必须（请勿修改）
                 :columns="tableList.column" 列表字段配置-必须（请勿修改）
                 @sort-change="onSortChange" 监听排序事件-如需根据字段排序则需要配置
-             -->
+            -->
             <vxe-grid
                 ref="xTable"
                 v-bind="gridConfig"
@@ -157,7 +158,7 @@ export default class LogOperateGrid extends Vue {
         **/
         valueTransform: [
             {
-                field: "section_day",
+                field: "opertime",
                 fields: ["opertime@ge", "opertime@le"]
             }
         ],
@@ -167,19 +168,17 @@ export default class LogOperateGrid extends Vue {
          * 可用组件基于 http://www.form-create.com/v2/element-ui/
          */
         inputs: [
-            {
-                type: "input",
-                field: "module@like",
-                title: "模块名称"
-            },
+            { type: "input", field: "username@like", title: "用户名" },
+            { type: "input", field: "clientip@like", title: "操作ip" },
+            { type: "input", field: "module@like", title: "模块名" },
             {
                 type: "DatePicker",
-                field: "section_day",
-                title: "活动日期",
+                field: "opertime",
+                title: "起止时间",
                 props: {
                     type: "daterange",
                     format: "yyyy-MM-dd",
-                    placeholder: "请选择活动日期"
+                    placeholder: "起始时间"
                 }
             }
         ]
@@ -193,17 +192,12 @@ export default class LogOperateGrid extends Vue {
          * column配置api https://xuliangzhan_admin.gitee.io/vxe-table/v3/#/grid/api
          */
         column: [
-            {
-                width: 70,
-                type: "seq",
-                title: "序号"
-            },
-            {
-                title: "模块名称",
-                field: "module",
-                minWidth: 300
-            },
-            { title: "时间", field: "opertime", minWidth: 150 }
+            { width: 70, type: "seq", title: "序号" },
+            { title: "用户名", field: "username", minWidth: 300 },
+            { title: "操作IP", field: "clientip", minWidth: 150 },
+            { title: "模块名", minWidth: 150, field: "module" },
+            { title: "操作信息", minWidth: 150, field: "opermsg" },
+            { title: "操作时间", minWidth: 300, field: "opertime" }
         ],
         /**
          * 代理配置，用于加载数据
@@ -221,3 +215,5 @@ export default class LogOperateGrid extends Vue {
 }
 </script>
 ```
+## 最终效果
+![avatar](./imges/grid.png)

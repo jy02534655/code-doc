@@ -1,7 +1,7 @@
 {
-    "title": "vue 实战教程",
+    "title": "vue 开发规范",
     "author": "赵修瞾",
-    "description": "本书属于实战演练教程，希望能帮助大家提高工作效率。",
+    "description": "基于vue的二次架构开发规范文档",
     "language": "zh-hans",
     "gitbook": "3.2.3",
     "plugins": [
