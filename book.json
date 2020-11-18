@@ -13,9 +13,15 @@
         "-highlight",
         "prism",
         "prism-themes",
-        "pageview-count"
+        "pageview-count",
+        "back-to-top-button"
     ],
     "pluginsConfig": {
+        "prism": {
+            "css": [
+                "prism-themes/themes/prism-vsc-dark-plus.css"
+            ]
+        },
         "theme-default": {
             "showLevel": true
         },

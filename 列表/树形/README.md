@@ -119,7 +119,7 @@ export default purview
 ```
 ## 视图
 Home.vue
-``` js
+``` html
 <template>
     <!-- 直接复制html代码即可 -->
     <div class="container-grid">
@@ -210,7 +210,8 @@ Home.vue
         ></dialogForm>
     </div>
 </template>
-
+```
+``` js
 <script lang="ts">
 import { Component, Vue } from "vue-property-decorator";
 import { Action, Getter } from "vuex-class";
@@ -287,5 +288,5 @@ export default class PurviewMenuHome extends Vue {
 ```
 编辑功能见[基础弹窗表单](../../表单/弹窗/基础/README.md)
 
-最终效果
+## 最终效果
 ![avatar](./imges/tree.png)

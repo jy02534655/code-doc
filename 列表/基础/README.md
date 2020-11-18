@@ -47,7 +47,7 @@ export default logOperate
 ```
 ## 视图
 Grid.vue
-``` js
+``` html
 <template>
     <!-- 直接复制html代码即可 -->
     <div class="container-grid bv">
@@ -110,7 +110,8 @@ Grid.vue
         </div>
     </div>
 </template>
-
+```
+``` js
 <script lang="ts">
 import { Component, Vue } from "vue-property-decorator";
 import { Action } from "vuex-class";

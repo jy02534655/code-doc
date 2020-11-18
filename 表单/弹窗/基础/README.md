@@ -49,7 +49,7 @@ Home.vue（弹窗容器页）
 代码见[树形列表视图部分](../../../列表/树形/README.md#视图)
 
 Edit.vue（编辑页）
-``` js
+``` html
 <template>
     <!-- 弹窗
         api https://element.eleme.cn/#/zh-CN/component/dialog
@@ -230,7 +230,8 @@ Edit.vue（编辑页）
         </div>
     </el-dialog>
 </template>
-
+```
+``` js
 <script lang="ts">
 import { Component, Vue } from "vue-property-decorator";
 import { Getter, Action } from "vuex-class";
