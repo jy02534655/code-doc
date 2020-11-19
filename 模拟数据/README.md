@@ -85,3 +85,5 @@ export function info(params: any) {
     return getJson({ "id": 1, "username": "admin管理员", "logintime": "2019-12-11 21:37:28", "loginip": "11.1.1.206", "useragent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/73.0.3683.86 Safari/537.36" })
 }
 ```
+## 复杂数据
+有些模块交互逻辑较为复杂，这些时候需要和后端提前确定好数据格式，然后按照此数据格式去设计模拟数据，这样可以提早开发和发现问题，提高工作效率
