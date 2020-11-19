@@ -18,7 +18,7 @@ gitbook serve
 gitbook install
 
 ## 生成静态网站
-gitbook build 
+gitbook build .
 
 # 调试
 
