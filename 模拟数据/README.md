@@ -13,6 +13,7 @@ import {
 export function getSiderBar(userId: any) {
     // 真实接口
     // return ajax(`base-data/sysUser/findMenusByUser`, { userId })
+    // 因缓存问题，修改菜单后需退出登录重新登录
     return getJson([
         // 注意id不能重复
         // 第一级目录，因为没有上级目录所以parentid为0,type为1
