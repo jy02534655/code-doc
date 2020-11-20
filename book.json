@@ -14,7 +14,8 @@
         "prism",
         "prism-themes",
         "pageview-count",
-        "back-to-top-button"
+        "back-to-top-button",
+        "mermaid-gb3"
     ],
     "pluginsConfig": {
         "prism": {
