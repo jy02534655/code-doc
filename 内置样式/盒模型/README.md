@@ -1,6 +1,6 @@
 <!-- toc -->
 # 盒模型
-## 内置mixin
+## mixin
 ``` sass
 /*#region 盒模型*/
 /*
@@ -54,7 +54,7 @@
 
 /*#endregion*/
 ```
-## 内置样式
+## 样式
 ``` sass
 /*#region 盒模型*/
 /*主轴方向：左到右（默认） | 右到左 | 上到下 | 下到上*/
@@ -75,44 +75,80 @@
 /*多主轴对齐：顶部对齐（默认） | 底部对齐 | 居中对齐 | 上下对齐并铺满 | 上下平均分布*/
 // align-content: flex-start | flex-end | center | space-between | space-around | stretch;
 
-// 横向布局
+/*
+    横向布局
+    flex-direction: row
+*/
 .bh {
     @include box-display(row);
 }
-// 竖向布局
+
+/*
+    竖向布局
+    flex-direction: column
+*/
 .bv {
     @include box-display(column);
 }
 
-//b1到b17
+/*
+    b1到b17
+    循环遍历生成 flex 1到 17
+*/
 @for $i from 1 through 17 {
     .b#{$i} {
         @include box-flex($i);
     }
 }
 
-// 盒模型居中对齐
+/*
+    交叉轴、主轴居中对齐
+    align-items: center
+    justify-content: center
+*/
 .bc {
     @include box-align(center, center);
 }
 
+/*
+    交叉轴居中对齐、主轴右对齐
+    align-items: center
+    justify-content: flex-end
+*/
 .bend {
     @include box-align(center, flex-end);
 }
 
-
+/*
+    交叉轴居中对齐、主轴左对齐
+    align-items: center
+    justify-content: flex-start
+*/
 .bstart {
     @include box-align(center, flex-start);
 }
 
+/*
+    交叉轴居中对齐、主轴两端对齐
+    align-items: center
+    justify-content: space-between
+*/
 .bbetween {
     @include box-align(center, space-between);
 }
 
+/*
+    交叉轴居中对齐、主轴平均分布
+    align-items: center
+    justify-content: space-around
+*/
 .baround {
     @include box-align(center, space-around);
 }
 
+/*
+    盒模型自动换行
+*/
 .bwrap {
     display: flex;
     flex-wrap: wrap;
