@@ -25,4 +25,9 @@ graph TD
     S(onDialogClose) --> | 触发事件 | F
     F(closeDialog) --> | 抛出事件 | C
 
+    classDef view fill:#f9f,stroke:#333;
+    class A,Z view;
+
+    classDef mix fill:#00FF00,stroke:#333;
+    class K,L mix;
 ```

@@ -25,4 +25,10 @@ graph TD
     S(onSubmit) --> | 提交数据成功,抛出事件 | F
     F(submitSuccess) --> | mixinDialogFormParent | C
     C(onSubmitSuccess) --> | 处理 | A
+    
+    classDef view fill:#f9f,stroke:#333;
+    class A,Z view;
+
+    classDef mix fill:#00FF00,stroke:#333;
+    class K,M,L,N,O mix;
 ```
