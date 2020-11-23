@@ -194,11 +194,12 @@ export default class LogOperateGrid extends Vue {
          */
         column: [
             { width: 70, type: "seq", title: "序号" },
-            { title: "用户名", field: "username", minWidth: 300 },
-            { title: "操作IP", field: "clientip", minWidth: 150 },
-            { title: "模块名", minWidth: 150, field: "module" },
+            // sortable: true 支持排序
+            { title: "用户名", field: "username",sortable: true, minWidth: 300 },
+            { title: "操作IP", field: "clientip",sortable: true, minWidth: 150 },
+            { title: "模块名", minWidth: 150,sortable: true, field: "module" },
             { title: "操作信息", minWidth: 150, field: "opermsg" },
-            { title: "操作时间", minWidth: 300, field: "opertime" }
+            { title: "操作时间", minWidth: 300,sortable: true, field: "opertime" }
         ],
         /**
          * 代理配置，用于加载数据
