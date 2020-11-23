@@ -1,5 +1,5 @@
 <!-- toc -->
-# 弹窗流程
+# 弹窗流程图
 ```mermaid
 graph TD
     K(mixinDialogParent) --> | 混入 | A
