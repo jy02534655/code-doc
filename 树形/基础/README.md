@@ -101,6 +101,7 @@ export default {
 }
 ```
 index.ts
+<font color="red">注意需要在store/index.ts中注册这个模块</font>
 ``` js
 import { Module } from 'vuex'
 import { getters } from './getter'
@@ -141,7 +142,7 @@ Home.vue
             </el-button>
         </div>
         <!-- 树形列表
-            ref="xTable"  必须（请勿修改）
+            ref="xTree"  必须（请勿修改）
             row-id="id" 数据唯一主键
             v-bind="gridConfig" 列表配置-必须（请勿修改）
             :data="tableList.data" 列表数据源-必须（请勿修改）
@@ -273,15 +274,7 @@ export default class PurviewMenuHome extends Vue {
                 align: "left",
                 width: 130
             }
-        ],
-        // 处理每行样式
-        // 经过处理的树形数据处理后会有分组样式
-        formatRowClass({ row }: any) {
-            if (row.stripeIndex % 2 == 0) {
-                return "bg-stripe";
-            }
-            return "";
-        }
+        ]
     };
 }
 </script>

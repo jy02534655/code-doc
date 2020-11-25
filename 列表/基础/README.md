@@ -34,6 +34,7 @@ export const actions = {
 }
 ```
 index.ts
+<font color="red">注意需要在store/index.ts中注册这个模块</font>
 ``` js
 import { Module } from 'vuex'
 import { actions } from './action'
