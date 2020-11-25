@@ -41,12 +41,12 @@ export const actions = {
 }
 ```
 其他代码见
-[树形列表store部分](../../../列表/树形/README.md#store)
+[基础树形store部分](../../../树形/基础/README.md#store)
 
 ## 视图
 Home.vue（弹窗容器页）
 
-代码见[树形列表视图部分](../../../列表/树形/README.md#视图)
+代码见[基础树形视图部分](../../../树形/基础/README.md#视图)
 
 Edit.vue（编辑页）
 ``` html

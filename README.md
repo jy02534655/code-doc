@@ -52,6 +52,10 @@
 ### vxe-table
 [API](https://xuliangzhan_admin.gitee.io/vxe-table/#/table/start/install)
 
+### form-create
+[API](http://www.form-create.com/v2/instance.html)
+[element组件API](http://www.form-create.com/v2/element-ui/)
+
 ### xlsx
 [github](https://github.com/SheetJS/sheetjs)
 
