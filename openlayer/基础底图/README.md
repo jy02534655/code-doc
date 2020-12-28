@@ -23,13 +23,12 @@
     >
     </zbMapOpenlayers>
 </template>
+``` 
+``` js
 <script lang="ts">
 import { Component, Vue } from "vue-property-decorator";
 // 引入地图组件
 import zbMapOpenlayers from "@/components/map/openlayer/main.vue";
-``` 
-
-``` js
 @Component({ name: "OpenlayerBase", components: { zbMapOpenlayers } })
 export default class OpenlayerBase extends Vue {
     map: any = {
@@ -55,7 +54,7 @@ export default class OpenlayerBase extends Vue {
         view: {
             zoom: 8
         },
-        // 底图配置组
+        // 底图配置
         layers: [
             {
                 // 请求路径
@@ -102,165 +101,166 @@ export default class OpenlayerBase extends Vue {
 # 可用方法
 
 ```js
-    /**
-    * 设置中心点
+/**
+* 设置中心点
+*
+* @param {any}  v 中心点,同center配置
+*/
+setCenter(v: any) {
+}
+
+/**
+ * 根据底图配置组添加底图
+ * @param {any} v: any 配置组数据，同layers配置
+ */
+addLayers(v: any) {
+}
+
+/**
+ * 移除所有底图（通过layers配置和addLayers方法添加的底图）
+ * 注意底图插件本身不会被删除
+ *
+ * @memberof mixinLayer
+ */
+removeAllBaselayer() {
+}
+
+/**
+ * 创建图层->添加图层->添加特性对象
+ *
+ * @param {*} {
+ * name 图层名称,
+ * layerType 图层类型 默认为普通图层
+ * style 图层样式,具体用法见Style模块
+ * source 数据源配置
+ *  ...params 图层配置
+ * } params
+ * @param {*} features 特性对象集合
+ * @memberof mixinLayer
+ */
+loadLayer(params: any, features: any) {
+}
+
+/**
+ * 创建图层->添加图层
+ *
+ * @param {*} {
+ * name 图层名称
+ * layerType 图层类型 默认为普通图层
+ * style 图层样式,具体用法见Style模块
+ * source 数据源配置
+ *  ...params 图层配置
+ * } params
+ * @param {boolean} [isMultiple=false] 是否支持重名
+ * 假如需要添加多张静态底图时允许重名
+ * @return {*}  底图对象
+ * @memberof mixinLayer
+ */
+addLayer(params: any = {}, isMultiple: boolean = false): any {
+}
+
+/**
+ * 创建图层
+ *
+ * @param {*} {
+ * name 图层名称
+ * 
+ * 
+ * layerType 图层类型 默认为普通图层
+ * 
+ * Tile:
+ * 图层对应 ol/layer/Tile
+ * https://openlayers.org/en/latest/apidoc/module-ol_layer_Tile-TileLayer.html 
+ * 数据源对应 ol/source/Tile
+ * https://openlayers.org/en/latest/apidoc/module-ol_source_Tile-TileSource.html
+ * 
+ * Image
+ * 图层对应 ol/layer/Image
+ * https://openlayers.org/en/latest/apidoc/module-ol_layer_Image-ImageLayer.html
+ * 数据源对应 ol/source/Image
+ * https://openlayers.org/en/latest/apidoc/module-ol_source_Image-ImageSource.html
+ * 
+ * ImageStatic
+ * 图层对应 ol/layer/Image
+ * https://openlayers.org/en/latest/apidoc/module-ol_layer_Image-ImageLayer.html
+ * 数据源对应 ol/source/ImageStatic
+ * https://openlayers.org/en/latest/apidoc/module-ol_source_ImageStatic-Static.html
+ * 
+ * 普通图层
+ * 图层对应 ol/layer/Vector
+ * https://openlayers.org/en/latest/apidoc/module-ol_layer_Vector-VectorLayer.html
+ * 数据源对应 ol/source/Vector
+ * https://openlayers.org/en/latest/apidoc/module-ol_source_Vector-VectorSource.html
+ * 
+ * 
+ * style 图层样式,具体用法见Style模块
+ * source 数据源配置
+ *  ...params 图层配置
+ * } params
+ * @param {boolean} [isMultiple=false] 是否支持重名
+ * @return {*}  底图与底图数据对象 { layer, source }
+ * @memberof mixinLayer
+ */
+createLayer(
+    { name, layerType, style, source, ...params }: any
+): any {
+}
+
+/**
+ * 根据名称获取指定图层
+ *
+ * @param {string} name 图层名称
+ * @return {*} 图层对象
+ * @memberof mixinLayer
+ */
+getLayer(name: string): any {
+}
+
+/**
+ * 根据名称移除图层
+ *
+ * @param {string} name 图层名称
+ * @memberof mixinLayer
+ */
+removeLayerByName(name: string) {
+}
+
+/**
+ * 根据特征移除图层
+ *
+ * @param {*} predicate 特征 (Array|Function|Object|string)
+ * @memberof mixinLayer
+ */
+removeLayer(predicate: any) {
+}
+
+/**
+ * 根据特征获取图层集合
+ *
+ * @param {*} predicate 特征 (Array|Function|Object|string)
+ * @return {*} 图层集合
+ * @memberof mixinFeature
+ */
+getLayers(predicate: any): any {
+}
+
+/**
+ * 获取所有图层
+ *
+ * @return {*} 图层集合
+ * @memberof mixinLayer
+ */
+getAllLayers(): any {
+}
+
+/**
+ *获取图层数据源
     *
-    * @param {any}  v 中心点,同center配置
+    * @param {string} name 图层名称
+    * @return {*} 图层数据源对象
+    * @memberof mixinFeature
     */
-    setCenter(v: any) {
-    }
-    /**
-     * 根据底图配置组添加底图
-     * @param {any} v: any 配置组数据，同layers配置
-     */
-    addLayers(v: any) {
-    }
-
-    /**
-     * 移除所有底图（通过layers配置和addLayers方法添加的底图）
-     * 注意底图插件本身不会被删除
-     *
-     * @memberof mixinLayer
-     */
-    removeAllBaselayer() {
-    }
-
-    /**
-     * 创建图层->添加图层->添加特性对象
-     *
-     * @param {*} {
-     * name 图层名称,
-     * layerType 图层类型 默认为普通图层
-     * style 图层样式,具体用法见Style模块
-     * source 数据源配置
-     *  ...params 图层配置
-     * } params
-     * @param {*} features 特性对象集合
-     * @memberof mixinLayer
-     */
-    loadLayer(params: any, features: any) {
-    }
-
-    /**
-     * 创建图层->添加图层
-     *
-     * @param {*} {
-     * name 图层名称
-     * layerType 图层类型 默认为普通图层
-     * style 图层样式,具体用法见Style模块
-     * source 数据源配置
-     *  ...params 图层配置
-     * } params
-     * @param {boolean} [isMultiple=false] 是否支持重名
-     * 假如需要添加多张静态底图时允许重名
-     * @return {*}  底图对象
-     * @memberof mixinLayer
-     */
-    addLayer(params: any = {}, isMultiple: boolean = false): any {
-    }
-
-    /**
-     * 创建图层
-     *
-     * @param {*} {
-     * name 图层名称
-     * 
-     * 
-     * layerType 图层类型 默认为普通图层
-     * 
-     * Tile:
-     * 图层对应 ol/layer/Tile
-     * https://openlayers.org/en/latest/apidoc/module-ol_layer_Tile-TileLayer.html 
-     * 数据源对应 ol/source/Tile
-     * https://openlayers.org/en/latest/apidoc/module-ol_source_Tile-TileSource.html
-     * 
-     * Image
-     * 图层对应 ol/layer/Image
-     * https://openlayers.org/en/latest/apidoc/module-ol_layer_Image-ImageLayer.html
-     * 数据源对应 ol/source/Image
-     * https://openlayers.org/en/latest/apidoc/module-ol_source_Image-ImageSource.html
-     * 
-     * ImageStatic
-     * 图层对应 ol/layer/Image
-     * https://openlayers.org/en/latest/apidoc/module-ol_layer_Image-ImageLayer.html
-     * 数据源对应 ol/source/ImageStatic
-     * https://openlayers.org/en/latest/apidoc/module-ol_source_ImageStatic-Static.html
-     * 
-     * 普通图层
-     * 图层对应 ol/layer/Vector
-     * https://openlayers.org/en/latest/apidoc/module-ol_layer_Vector-VectorLayer.html
-     * 数据源对应 ol/source/Vector
-     * https://openlayers.org/en/latest/apidoc/module-ol_source_Vector-VectorSource.html
-     * 
-     * 
-     * style 图层样式,具体用法见Style模块
-     * source 数据源配置
-     *  ...params 图层配置
-     * } params
-     * @param {boolean} [isMultiple=false] 是否支持重名
-     * @return {*}  底图与底图数据对象 { layer, source }
-     * @memberof mixinLayer
-     */
-    createLayer(
-        { name, layerType, style, source, ...params }: any
-    ): any {
-    }
-
-    /**
-     * 根据名称获取指定图层
-     *
-     * @param {string} name 图层名称
-     * @return {*} 图层对象
-     * @memberof mixinLayer
-     */
-    getLayer(name: string): any {
-    }
-
-    /**
-     * 根据名称移除图层
-     *
-     * @param {string} name 图层名称
-     * @memberof mixinLayer
-     */
-    removeLayerByName(name: string) {
-    }
-
-    /**
-     * 根据特征移除图层
-     *
-     * @param {*} predicate 特征 (Array|Function|Object|string)
-     * @memberof mixinLayer
-     */
-    removeLayer(predicate: any) {
-    }
-
-    /**
-     * 根据特征获取图层集合
-     *
-     * @param {*} predicate 特征 (Array|Function|Object|string)
-     * @return {*} 图层集合
-     * @memberof mixinFeature
-     */
-    getLayers(predicate: any): any {
-    }
-
-    /**
-     * 获取所有图层
-     *
-     * @return {*} 图层集合
-     * @memberof mixinLayer
-     */
-    getAllLayers(): any {
-    }
-
-    /**
-     *获取图层数据源
-     *
-     * @param {string} name 图层名称
-     * @return {*} 图层数据源对象
-     * @memberof mixinFeature
-     */
-    getLayerSource(name: string): any {
-    }
+getLayerSource(name: string): any {
+}
 ```
 
