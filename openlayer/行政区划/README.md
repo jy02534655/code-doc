@@ -50,7 +50,7 @@ export default class OpenlayerGeo extends Vue {
 ```
 
 ## 最终效果
-![avatar](./imges/base.png)
+![avatar](./imges/geo.png)
 
 # 可用方法
 
