@@ -321,6 +321,10 @@ npm install @types/lowdb
 
 # 内部组件
 
+## 查询头组件依赖
+
+npm install @form-create/element-ui
+
 ## 数据代理
 
 npm install ux-data-proxy

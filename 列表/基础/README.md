@@ -142,6 +142,7 @@ export default class LogOperateGrid extends Vue {
          * 可以用于cascader和DatePicker，将其数组数据转为对应的字段数据
          * field对应field配置
          * fields 按照组件输出顺序[value1,value2]对应的提交字段名称
+         * isLast 是否只提交fields中最后一个有效值，默认否
          *
             valueTransform: [
                 {
@@ -153,6 +154,15 @@ export default class LogOperateGrid extends Vue {
                     field: "add",
                     // 对应cascader级联组件 如省市县级联
                     fields: ["province", "mayor", "county"]
+                },
+                {
+                    field: "add",
+                    isLast: true,
+                    // 对应cascader级联组件 如省市县级联
+                    // 如果选中省级就只提交province1
+                    // 如果选中市就只提交mayor1
+                    // 如果选中区就只提交county1
+                    fields: ["province1", "mayor1", "county1"]
                 }
             ]
             * 表单数据{section_day:[value1,value2],add:["add1", "add2", "add3"]}会转换为
