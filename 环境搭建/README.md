@@ -12,9 +12,12 @@ npm install -g @vue/cli
 vue create www
 
 ::进入www目录 
+
 cd www
 
-::通过vue ui 安装vuex 和 router
+::通过vue ui 进入可视化页面 安装vuex 和 router
+
+vue ui
 
 ## typescript
 
@@ -371,7 +374,7 @@ module.exports = {
         config.entry.app = ["babel-polyfill", "./src/main.ts"];
     },
     // 扩展包兼容处理ie、edge支持es6
-    transpileDependencies: ['search_header_filter_cache'],
+    // transpileDependencies: ['search_header_filter_cache'],
     chainWebpack: config => {
         config.module
         config.module

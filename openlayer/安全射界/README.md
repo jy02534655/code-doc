@@ -149,6 +149,7 @@ export default class OpenlayerModify extends Vue {
         // 安全射界绘制配置
         // 以下为默认配置
         // 为了展示效果interval配置不是默认配置
+        // 还可以配置createLayer方法中的普通图层配置参数
         modify: {
             // 图层名称
             name: "modifyLayer",
@@ -202,6 +203,7 @@ export default class OpenlayerModify extends Vue {
         // 安全区与禁射区透明度
         modifyAreaOpacity: 0.5,
         // 安全区与禁射区绘制配置
+        // 还可以配置createLayer方法中的普通图层配置参数
         defaultModifyArea: {
             // 字段映射配置
             // 对应modifyData中的数据，任何一字段没值都不会显示
@@ -243,32 +245,32 @@ export default class OpenlayerModify extends Vue {
 # 可用方法
 
 ```js
-    /**
-     * 以中心点绘制安全射界
-     *
-     * @param {*} center 中心点
-     * @memberof mixinModify
-     */
-    addModifyLayer(center: any) {
-    }
+/**
+ * 以中心点绘制安全射界
+ *
+ * @param {*} center 中心点
+ * @memberof mixinModify
+ */
+addModifyLayer(center: any) {
+}
 
-    /**
-     *
-     * 添加安全区与禁射区
-     * @param {*} { center 中心点, list 数据}
-     * @memberof mixinModify
-     */
-    addModifyArea({ center, list }: any) {
-    }
+/**
+ *
+ * 添加安全区与禁射区
+ * @param {*} { center 中心点, list 数据}
+ * @memberof mixinModify
+ */
+addModifyArea({ center, list }: any) {
+}
 
-    /**
-     * 清除所有安全射界
-     * 注意这是根据modify.name图层名称配置来清除对应的图层
-     * 在开发中图层命名不要以此名称开头，否则会被清除掉
-     *
-     * @memberof mixinModify
-     */
-    clearModify() {
-    }
+/**
+ * 清除所有安全射界
+ * 注意这是根据modify.name图层名称配置来清除对应的图层
+ * 在开发中图层命名不要以此名称开头，否则会被清除掉
+ *
+ * @memberof mixinModify
+ */
+clearModify() {
+}
 ```
 
