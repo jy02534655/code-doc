@@ -29,6 +29,7 @@ export default class OpenlayerGeo extends Vue {
     map: any = {
         // 行政区划图层样式配置
         // 以下是默认配置
+        // 不可配置text.text
         geoStyle: {
             // 填充样式
             fill: {

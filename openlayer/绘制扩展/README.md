@@ -9,7 +9,7 @@
     :drawControls="map.drawControls" 绘制组件组配置
     :drawLayer="map.drawLayer" 画布图层配置
     :drawConfig="map.drawConfig" 画布配置
-    :geoCode="map.geoCode" 行政区划编码
+    :geoCode="map.geoCode" 行政区划编码 geoCode/layers必须配置一个
     :drawList="map.drawList" 画布可用模块
     @drawend="onDrawend" 绘制结束后抛出事件
     -->
@@ -137,32 +137,32 @@ export default class OpenlayerDraw extends Vue {
 # 可用方法
 
 ```js
-    /**
-     * 结束绘制并清除画布
-     *
-     * @memberof mixinDraw
-     */
-    clearDraw() {
-    }
+/**
+ * 结束绘制并清除画布
+ *
+ * @memberof mixinDraw
+ */
+clearDraw() {
+}
 
-    /**
-     * 结束绘制
-     *
-     * @memberof mixinDraw
-     */
-    endDraw() {
-    }
-    
-    /**
-     * 创建一个提示覆盖物
-     *
-     * @param {*} options 覆盖物配置
-     * https://openlayers.org/en/latest/apidoc/module-ol_Overlay-Overlay.html
-     * @param {*} data 额外数据
-     * @param {*} [elementOptions={}] 覆盖物内置div元素配置
-     * @memberof mixinDraw
-     */
-    createTooltip(options: any, data: any, elementOptions: any = {}) {
-    }
+/**
+ * 结束绘制
+ *
+ * @memberof mixinDraw
+ */
+endDraw() {
+}
+
+/**
+ * 创建一个提示覆盖物
+ *
+ * @param {*} options 覆盖物配置
+ * https://openlayers.org/en/latest/apidoc/module-ol_Overlay-Overlay.html
+ * @param {*} data 额外数据
+ * @param {*} [elementOptions={}] 覆盖物内置div元素配置
+ * @memberof mixinDraw
+ */
+createTooltip(options: any, data: any, elementOptions: any = {}) {
+}
 ```
 
