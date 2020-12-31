@@ -232,12 +232,6 @@ export default class OpenlayerModify extends Vue {
         geoCode: "520000"
     };
 
-    created() {
-        const me = this as any;
-        setTimeout(() => {
-            me.$refs.map.clearModify();
-        }, 5000);
-    }
 }
 </script>
 
