@@ -153,16 +153,5 @@ clearDraw() {
 endDraw() {
 }
 
-/**
- * 创建一个提示覆盖物
- *
- * @param {*} options 覆盖物配置
- * https://openlayers.org/en/latest/apidoc/module-ol_Overlay-Overlay.html
- * @param {*} data 额外数据
- * @param {*} [elementOptions={}] 覆盖物内置div元素配置
- * @memberof mixinDraw
- */
-createTooltip(options: any, data: any, elementOptions: any = {}) {
-}
 ```
 

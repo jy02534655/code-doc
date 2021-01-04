@@ -35,3 +35,5 @@
     * [行政区划](openlayer/行政区划/README.md)
     * [绘制扩展](openlayer/绘制扩展/README.md)
     * [安全射界](openlayer/安全射界/README.md)
+    * [静态底图](openlayer/静态底图/README.md)
+    * [覆盖物](openlayer/覆盖物/README.md)
