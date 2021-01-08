@@ -38,3 +38,5 @@
     * [静态底图](openlayer/静态底图/README.md)
     * [覆盖物](openlayer/覆盖物/README.md)
     * [标点](openlayer/标点/README.md)
+    * [样式](openlayer/样式/README.md)
+    * [几何对象](openlayer/几何对象/README.md)
