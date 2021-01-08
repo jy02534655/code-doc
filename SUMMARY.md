@@ -37,3 +37,4 @@
     * [安全射界](openlayer/安全射界/README.md)
     * [静态底图](openlayer/静态底图/README.md)
     * [覆盖物](openlayer/覆盖物/README.md)
+    * [标点](openlayer/标点/README.md)
