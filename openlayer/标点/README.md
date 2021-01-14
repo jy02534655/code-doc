@@ -35,17 +35,6 @@ export default class OpenlayerPoint extends Vue {
         pointsLayer: { zIndex: 6 },
         // 点配置
         point: {
-            // 图层名称 默认配置
-            name: "pointsLayer",
-            // 坐标点是否Base64数据 默认配置
-            isBase64Points: true,
-            // 字段映射配置 以下为默认配置
-            fieldConfig: {
-                // 经度字段名称
-                lon: "longitude",
-                // 纬度字段名称
-                lat: "latitude"
-            },
             // 简化了style以下配置，无须创建对象直接配置即可
             // fill, 填充配置 https://openlayers.org/en/latest/apidoc/module-ol_style_Fill-Fill.html
             // image, 图片配置 通过自定义type配置即可创建对应的图形对象 https://openlayers.org/en/latest/apidoc/module-ol_style_Image-ImageStyle.html
@@ -122,10 +111,11 @@ export default class OpenlayerPoint extends Vue {
 
     // data 数据
     // coordinates 点击坐标
+    // evt 事件对象
     // map map对象
     // t 组件对象
-    onPointclick(data: any, coordinates: any, map: any, t: any) {
-        console.log("onPointclick", data, coordinates, map, t);
+    onPointclick(data: any, coordinates: any, evt: any, map: any, t: any) {
+        console.log("onPointclick", data, coordinates, evt, map, t);
     }
 
     // 点数据
@@ -292,12 +282,35 @@ export default class OpenlayerPoint extends Vue {
 }
 </script>
 ```
-
-
 ## 最终效果
 ![avatar](./imges/point.png)
 
-# 可用方法
+# 配置与方法
+
+## 可用配置
+### pointsLayer 点图层配置
+
+可以配置createLayer方法中的普通图层配置参数
+### point 点数据配置
+```js
+// 默认配置
+defaultsPoint: Object = {
+    // 数据源
+    data: [],
+    // 图层名称
+    name: 'pointsLayer',
+    // 坐标点是否Base64数据
+    isBase64Points: true,
+    // 字段映射配置
+    fieldConfig: {
+        // 经度字段名称
+        lon: "longitude",
+        // 纬度字段名称
+        lat: "latitude"
+    }
+};
+```
+## 可用方法
 
 ```js
 

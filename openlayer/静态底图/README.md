@@ -6,7 +6,6 @@
     <!--
     ref="map"
     class="h_100" 高度100%
-    :imageStatic="map.imageStatic" 静态底图图层配置
     :imageStaticData="map.imageStaticData" 静态底图数据源
     :geoCode="map.geoCode" 行政区划编码 geoCode/layers必须配置一个
     -->
@@ -29,21 +28,6 @@ import zbMapOpenlayers from "@/components/map/openlayer/main.vue";
 @Component({ name: "OpenlayerImage", components: { zbMapOpenlayers } })
 export default class OpenlayerImage extends Vue {
     map: any = {
-        // 静态底图图层配置
-        // 以下为默认配置
-        // 还可以配置createLayer方法中的普通图层配置参数
-        imageStatic: {
-            // 图层层级
-            zIndex: 6,
-            // 透明度
-            opacity: 0.7,
-            // 字段映射配置
-            // 对应imageStaticData中的数据，任何一字段没值都不会显示
-            fieldConfig: {
-                imageExtent: "imageExtent",
-                url: "url"
-            }
-        },
         // 静态底图数据源
         imageStaticData: [
             {
@@ -58,12 +42,31 @@ export default class OpenlayerImage extends Vue {
     };
 }
 </script>
+
 ```
 
 ## 最终效果
 ![avatar](./imges/Image.png)
 
-# 可用方法
+# 配置与方法
+## 可用配置
+### imageStaticData 静态底图数据
+### imageStatic 静态底图图层配置
+可以配置createLayer方法中的普通图层配置参数
+```js
+// 默认配置
+defaultImageStatic: any = {
+    zIndex: 6,
+    opacity: 0.7,
+    // 字段映射配置
+    // 对应imageStaticData中的数据，任何一字段没值都不会显示
+    fieldConfig: {
+        imageExtent: "imageExtent",
+        url: "url"
+    }
+}
+```
+## 可用方法
 
 ```js
 /**

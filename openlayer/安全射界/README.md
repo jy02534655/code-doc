@@ -9,8 +9,6 @@
     :modifyData="map.modifyData" 安全区与禁射区数据
     :modifyCenter="map.modifyCenter" 安全射界中心点 中心点和数据同时存在才会绘制安全射界
     :modify="map.modify" 安全射界绘制配置
-    :modifyAreaOpacity="map.modifyAreaOpacity" 安全射界透明度
-    :modifyArea="map.modifyArea" 安全区与禁射区绘制配置
     :geoCode="map.geoCode" 行政区划编码 geoCode/layers必须配置一个
     -->
     <zbMapOpenlayers
@@ -19,8 +17,6 @@
         :modifyData="map.modifyData"
         :modifyCenter="map.modifyCenter"
         :modify="map.modify"
-        :modifyAreaOpacity="map.modifyAreaOpacity"
-        :modifyArea="map.modifyArea"
         :geoCode="map.geoCode"
     >
     </zbMapOpenlayers>
@@ -147,93 +143,14 @@ export default class OpenlayerModify extends Vue {
             }
         ],
         // 安全射界绘制配置
-        // 以下为默认配置
         // 为了展示效果interval配置不是默认配置
         // 还可以配置createLayer方法中的普通图层配置参数
         modify: {
-            // 图层名称
-            name: "modifyLayer",
             // 画圆间隔(米) 默认为1000
-            interval: 10000,
-            // 圆样式配置
-            circle: {
-                // 线
-                line: {
-                    stroke: {
-                        color: "red",
-                        // 虚线
-                        lineDash: [3, 3],
-                        width: 0.8
-                    }
-                },
-                // 文字
-                // 不可配置text.text
-                label: {
-                    text: {
-                        fill: {
-                            color: "blue"
-                        },
-                        offsetX: 15,
-                        offsetY: -10
-                    }
-                }
-            },
-            // 辐射线样式配置
-            line: {
-                // 线
-                line: {
-                    stroke: {
-                        color: "red",
-                        // 虚线
-                        lineDash: [3, 3],
-                        width: 0.8
-                    }
-                },
-                // 文字
-                // 不可配置text.text
-                label: {
-                    text: {
-                        fill: {
-                            color: "blue"
-                        }
-                    }
-                }
-            }
-        },
-        // 安全区与禁射区透明度
-        modifyAreaOpacity: 0.5,
-        // 安全区与禁射区绘制配置
-        // 还可以配置createLayer方法中的普通图层配置参数
-        defaultModifyArea: {
-            // 字段映射配置
-            // 对应modifyData中的数据，任何一字段没值都不会显示
-            fieldConfig: {
-                type: "type",
-                label: "name",
-                radius1: "startRadius",
-                radius2: "endRadius",
-                bearing1: "startAngle",
-                bearing2: "endAngle"
-            },
-            // 扇形样式配置
-           // 不可配置fill.color
-            area: {},
-            // 文字样式配置
-            // 不可配置text.text
-            label: {
-                text: {
-                    fill: {
-                        color: "blue"
-                    }
-                }
-            },
-            // 扇形颜色配置
-            // 由modifyData中type字段决定
-            areaColors: ["", "#00FF00", "red"]
+            interval: 10000
         },
         geoCode: "520000"
     };
-
 }
 </script>
 
@@ -241,8 +158,102 @@ export default class OpenlayerModify extends Vue {
 
 ## 最终效果
 ![avatar](./imges/modify.png)
-
-# 可用方法
+# 配置与方法
+## 可用配置
+### modifyCenter 安全射界中心点
+### modifyData 安全区与禁射区数据
+安全射界中心点与安全区与禁射区数据同时存在才会绘制
+### modify 安全射界绘制配置
+可以配置createLayer方法中的普通图层配置参数
+```js
+// 默认配置
+defaultModify: any = {
+    // 图层名称
+    name: "modifyLayer",
+    // 画圆间隔(米)
+    interval: 1000,
+    // 圆样式配置
+    circle: {
+        // 线
+        line: {
+            stroke: {
+                color: "red",
+                // 虚线
+                lineDash: [3, 3],
+                width: 0.8
+            }
+        },
+        // 文字
+        label: {
+            text: {
+                fill: {
+                    color: "blue"
+                },
+                offsetX: 15,
+                offsetY: -10
+            }
+        }
+    },
+    // 辐样式射线
+    line: {
+        // 线
+        line: {
+            stroke: {
+                color: "red",
+                // 虚线
+                lineDash: [3, 3],
+                width: 0.8
+            }
+        },
+        // 文字
+        label: {
+            text: {
+                fill: {
+                    color: "blue"
+                }
+            }
+        }
+    }
+}
+```
+### modifyAreaOpacity 安全区与禁射区透明度
+```js
+// 默认配置
+@Prop({ default: 0.5 })
+readonly modifyAreaOpacity!: number;
+```
+### modifyArea 安全区与禁射区绘制配置
+可以配置createLayer方法中的普通图层配置参数
+```js
+// 默认配置
+defaultModifyArea: any = {
+    // 字段映射配置
+    // 对应modifyData中的数据，任何一字段没值都不会显示
+    fieldConfig: {
+        type: "type",
+        label: "name",
+        radius1: 'startRadius',
+        radius2: 'endRadius',
+        bearing1: 'startAngle',
+        bearing2: 'endAngle'
+    },
+    // 扇形
+    area: {
+        fill: {}
+    },
+    // 文字
+    label: {
+        text: {
+            fill: {
+                color: "blue"
+            }
+        }
+    },
+    // 根据type设置扇形颜色
+    areaColors: ['', '#00FF00', 'red']
+}
+```
+## 可用方法
 
 ```js
 /**

@@ -201,6 +201,7 @@ on:{
     }
 }
 ```
+
 ## transform 数据处理方法
 用于将单条数据处理为你想要的格式
 ```js
@@ -210,8 +211,10 @@ transform: function (item) {
     item.type = item.type == "north" ? "北方" : "南方";
 }
 ```
+
 ## data 数据源
 图表数据源
+
 ## fieldConfig 字段映射配置
 通过此配置将数据源中的数据转为固定的格式,默认配置如下
 ```js
@@ -238,6 +241,7 @@ elementclick(data, ev){
      console.log(data, ev);
 }
 ```
+
 # 可用方法
 
 ```js

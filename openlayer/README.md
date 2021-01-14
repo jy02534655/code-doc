@@ -1,10 +1,12 @@
 # 相关文档
 
 1. 官网网站
-https://openlayers.org/
+
+    https://openlayers.org/
 
 1. 底图分组扩展
-https://github.com/walkermatt/ol-layerswitcher#api
+
+    https://github.com/walkermatt/ol-layerswitcher#api
 
 # 依赖扩展
 ::安装openlayer
@@ -22,6 +24,31 @@ npm install ol-layerswitcher --save
 在此文档中提供了一些基础示例，可根据需求组合使用来实现具体需求。
 
 基础模块可用方法如下：
+# 可用配置
+## mapConfig 地图配置
+openlayer-map配置,请勿配置target与view配置,具体可用配置
+
+https://openlayers.org/en/latest/apidoc/module-ol_Map-Map.html
+## view 视图配置
+openlayer-view配置,具体可用配置
+
+https://openlayers.org/en/latest/apidoc/module-ol_View-View.html
+
+```js
+// 默认配置
+defaultsView: Object = {
+    // 默认坐标系配置
+    // 有EPSG:4326和EPSG:3857
+    // 如无必要请勿修改
+    projection: "EPSG:4326",
+    minZoom: 0,
+    zoom: 12,
+    maxZoom: 28
+};
+```
+## center 默认中心点
+地图默认中心点，使用layers配置显示底图时必须设值。也可以在view中配置
+# 可用方法
 
 ``` js
 /**
