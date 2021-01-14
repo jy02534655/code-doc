@@ -31,6 +31,8 @@
 * [打开选项卡](打开选项卡/README.md)
 * openlayer
     * [前言](openlayer/README.md)
+    * [样式](openlayer/样式/README.md)
+    * [几何对象](openlayer/几何对象/README.md)
     * [基础底图](openlayer/基础底图/README.md)
     * [行政区划](openlayer/行政区划/README.md)
     * [绘制扩展](openlayer/绘制扩展/README.md)
@@ -38,8 +40,6 @@
     * [静态底图](openlayer/静态底图/README.md)
     * [覆盖物](openlayer/覆盖物/README.md)
     * [标点](openlayer/标点/README.md)
-    * [样式](openlayer/样式/README.md)
-    * [几何对象](openlayer/几何对象/README.md)
 * 阿里图表
     * 统计图表
         * [前言](阿里图表/统计图表/README.md)
