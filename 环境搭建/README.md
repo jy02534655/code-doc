@@ -309,10 +309,6 @@ npm install --save-dev node-sass sass-loader
 
 npm install axios
 
-## qs
-
-npm install qs
-
 ## element-ui
 
 npm i element-ui -S
